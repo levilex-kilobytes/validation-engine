@@ -383,7 +383,7 @@ Result:
 
 ## Author
 
-title:Input Validation Engine
-authorname:levilexkilobytes
+title:Input-Validation-Engine.
+authorname:levilexkilobytes.
 
 Built using TypeScript and Jest.
