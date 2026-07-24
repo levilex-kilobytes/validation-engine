@@ -66,6 +66,7 @@ Validate a value:
 const result = validate("John", [isRequired]);
 
 console.log(result);
+// Pass: "John" is provided, so the required validation succeeds.
 ```
 
 Output:
@@ -90,8 +91,8 @@ Checks whether a value exists.
 Examples:
 
 ```ts
-isRequired("John");
-isRequired("");
+isRequired("John"); // Pass: The value is present and is not empty.
+isRequired(""); // Fail: An empty string is considered missing input.
 ```
 
 ---
@@ -103,8 +104,8 @@ Checks whether a value is a valid email address.
 Examples:
 
 ```ts
-isEmail("student@example.com");
-isEmail("invalid-email");
+isEmail("student@example.com"); // Pass: The value follows a valid email format.
+isEmail("invalid-email"); // Fail: The value is missing a valid email structure (no @ and domain).
 ```
 
 ---
@@ -116,8 +117,8 @@ Checks whether a phone number follows E.164 format.
 Examples:
 
 ```ts
-isPhoneNumber("+254712345678");
-isPhoneNumber("0712345678");
+isPhoneNumber("+254712345678"); // Pass: The number follows the E.164 international phone number format.
+isPhoneNumber("0712345678"); // Fail: Local phone numbers are not accepted because they are not in E.164 format.
 ```
 
 ---
@@ -129,8 +130,8 @@ Checks whether a value is a valid URL.
 Examples:
 
 ```ts
-isURL("https://example.com");
-isURL("example.com");
+isURL("https://example.com"); // Pass: The value contains a valid protocol and domain.
+isURL("example.com"); // Fail: The URL is missing the required protocol (http:// or https://).
 ```
 
 ---
@@ -149,8 +150,8 @@ Supported formats:
 Examples:
 
 ```ts
-isISODate("2026-06-19");
-isISODate("19-06-2026");
+isISODate("2026-06-19"); // Pass: The value is a valid ISO 8601 date.
+isISODate("19-06-2026"); // Fail: The value does not follow the ISO 8601 date format (YYYY-MM-DD).
 ```
 
 ---
@@ -162,7 +163,7 @@ Checks whether a value is a valid UUID.
 Examples:
 
 ```ts
-isUUID("123e4567-e89b-12d3-a456-426614174000");
+isUUID("123e4567-e89b-12d3-a456-426614174000"); // Pass: The value matches the UUID format.
 ```
 
 ---
@@ -179,7 +180,7 @@ Checks whether a password:
 Examples:
 
 ```ts
-isStrongPassword("Password1!");
+isStrongPassword("Password1!"); // Pass: Contains at least 8 characters, one uppercase letter, one digit, and one special character.
 ```
 
 ---
@@ -224,12 +225,17 @@ Example:
 
 ```ts
 const result = validate("student@example.com", [isRequired, isEmail]);
+// Pass: The value is not empty and matches a valid email format.
 ```
 
 Example with failures:
 
 ```ts
 const result = validate("", [isRequired, isEmail]);
+// Fail:
+// - isRequired fails because the value is empty.
+// - isEmail fails because an empty string is not a valid email address.
+// The validation engine returns all errors found.
 ```
 
 The validation engine returns all errors found.
@@ -254,6 +260,7 @@ Example:
 const result = validate("  STUDENT@EXAMPLE.COM  ", [isEmail], {
   coerce: true,
 });
+// Pass: Leading and trailing spaces are removed and the email is converted to lowercase before validation.
 ```
 
 Result:
@@ -327,6 +334,7 @@ This helps prevent unexpected changes to user data.
 
 ```ts
 validate("", [isRequired]);
+// Fail: The required rule rejects empty input.
 ```
 
 Result:
@@ -343,6 +351,7 @@ Result:
 
 ```ts
 validate("student@example.com", [isEmail]);
+// Pass: The value matches the expected email format.
 ```
 
 Result:
@@ -359,6 +368,7 @@ Result:
 
 ```ts
 validate("student@example.com", [isRequired, isEmail]);
+// Pass: The value is present and is also a valid email address.
 ```
 
 Result:
